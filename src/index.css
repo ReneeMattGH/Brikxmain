@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Professional Design System
+   Inspired by: Linear, Stripe, Vercel, Arc Browser
+   Refined fintech aesthetic - NOT typical AI gradients
+*/
+
+@layer base {
+  :root {
+    /* Deep charcoal with warm undertones - more sophisticated than pure navy */
+    --background: 220 16% 7%;
+    --foreground: 0 0% 96%;
+
+    /* Card surfaces - subtle elevation */
+    --card: 220 14% 10%;
+    --card-foreground: 0 0% 96%;
+
+    /* Popover */
+    --popover: 220 16% 9%;
+    --popover-foreground: 0 0% 96%;
+
+    /* Primary: Clean white/light for high contrast CTAs */
+    --primary: 0 0% 98%;
+    --primary-foreground: 220 16% 7%;
+
+    /* Secondary: Muted sophisticated blue-grey */
+    --secondary: 215 20% 65%;
+    --secondary-foreground: 220 16% 7%;
+
+    /* Muted surfaces */
+    --muted: 220 13% 14%;
+    --muted-foreground: 220 10% 50%;
+
+    /* Accent: Refined blue - professional, not flashy */
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Success green for positive indicators */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders - very subtle */
+    --border: 220 13% 16%;
+    --input: 220 13% 16%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Professional gradients - subtle, not flashy */
+    --gradient-subtle: linear-gradient(180deg, hsl(220 14% 11%) 0%, hsl(220 16% 7%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 14% 12%) 0%, hsl(220 14% 10%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(230 85% 55%) 100%);
+    --gradient-mesh: radial-gradient(ellipse 50% 80% at 20% 0%, hsl(217 91% 60% / 0.08) 0%, transparent 50%),
+                     radial-gradient(ellipse 50% 50% at 80% 50%, hsl(230 85% 55% / 0.05) 0%, transparent 50%);
+    
+    /* Glass effect - more subtle */
+    --glass-bg: hsl(220 14% 10% / 0.8);
+    --glass-border: hsl(220 13% 20% / 0.5);
+    
+    /* Professional shadows */
+    --shadow-sm: 0 1px 2px hsl(220 16% 3% / 0.3);
+    --shadow-md: 0 4px 12px hsl(220 16% 3% / 0.25);
+    --shadow-lg: 0 12px 40px hsl(220 16% 3% / 0.35);
+    --shadow-glow: 0 0 24px hsl(217 91% 60% / 0.15);
+
+    /* Sidebar */
+    --sidebar-background: hsl(220 14% 8%);
+    --sidebar-foreground: hsl(0 0% 96%);
+    --sidebar-primary: hsl(217 91% 60%);
+    --sidebar-primary-foreground: hsl(0 0% 98%);
+    --sidebar-accent: hsl(220 13% 14%);
+    --sidebar-accent-foreground: hsl(0 0% 96%);
+    --sidebar-border: hsl(220 13% 16%);
+    --sidebar-ring: hsl(217 91% 60%);
+  }
+}
+
+@layer utilities {
+  /* Premium Glass Card - more subtle */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Gradient Text - accent blue */
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Subtle glow */
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  /* Hover effects */
+  .hover-lift {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hover-glow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Mesh background */
+  .mesh-gradient {
+    background: var(--gradient-mesh);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(220 13% 20%), transparent);
+  }
+
+  /* Stat card styling */
+  .stat-card {
+    background: hsl(220 14% 11%);
+    border: 1px solid hsl(220 13% 18%);
+    border-radius: var(--radius);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    letter-spacing: -0.025em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(220 16% 7%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(220 13% 18%);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(220 13% 24%);
+  }
+
+  ::selection {
+    background: hsl(217 91% 60% / 0.25);
+    color: hsl(0 0% 98%);
+  }
+}
